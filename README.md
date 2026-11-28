@@ -29,7 +29,7 @@
 Requires **Python 3.10+**.
 
 ```bash
-git clone [https://github.com/sheyxov/KiberAD-Triage.git](https://github.com/sheyxov/KiberAD-Triage.git)
+git clone https://github.com/sheyxov/KiberAD-Triage.git
 cd KiberAD-Triage
 
 python3 -m venv .venv
