@@ -37,3 +37,54 @@ source .venv/bin/activate
 
 pip install -r requirements.txt
 pip install -e .
+## Usage
+
+### 1. Interactive Mode (Recommended)
+Launch the interactive dashboard and point it to your BloodHound/LDAP export directory or single `.json` file:
+
+```bash
+kiberad
+```
+
+### 2. Direct CLI Mode (Automation & CI/CD)
+
+```bash
+# Scan a BloodHound export directory and export JSON, Markdown, and PDF reports
+kiberad scan --dir ./bh_export/ --json report.json --md report.md --pdf report.pdf
+
+# Filter by specific categories and minimum severity
+kiberad scan --dir ./bh_export/ --only kerberoastable,acl --min-severity HIGH
+
+# Point directly to a folder path (auto-generates timestamped report filenames)
+kiberad scan --dir ./bh_export/ --pdf ./reports/
+```
+
+---
+
+## Project Structure
+
+```text
+KiberAD-Triage/
+├── main.py              # Typer CLI & interactive entry point
+├── core/
+│   ├── parser.py        # BloodHound CE/Legacy & LDAP/nxc JSON parser
+│   ├── analyzer.py      # Exposure detection engine
+│   ├── ui.py            # Rich executive dashboard & Questionary menus
+│   ├── exporter.py      # PDF, Markdown & JSON report generator
+│   └── models.py        # Typed dataclasses & severity models
+└── tests/               # Unit tests (pytest)
+```
+
+---
+
+## Testing
+
+```bash
+python3 -m pytest -q
+```
+
+---
+
+## Disclaimer
+
+This tool is intended strictly for authorized defensive security assessments, Active Directory hardening reviews, and educational lab environments. Validate all findings against organizational context before applying changes.
