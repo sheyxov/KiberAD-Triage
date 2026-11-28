@@ -1,48 +1,39 @@
-# KiberAD-Triage
+<img width="2369" height="1134" alt="image" src="https://github.com/user-attachments/assets/6653813d-c3c2-4ca9-bf08-f640e36ff239" /># KiberAD-Triage
 
-KiberAD-Triage is an offline Python CLI for reviewing BloodHound CE/Legacy and
-LDAP/NetExec JSON exports for Active Directory configuration exposures. It
-parses local files only; it does not connect to a domain, make network calls,
-or use an external database.
+> **Blazing-fast, 100% offline Active Directory exposure triage & reporting CLI.**  
+> Built by **[KiberAx](https://kiberax.com)** | Security Toolkit: **[tools.kiberax.com](https://tools.kiberax.com)**
 
-The tool reports configuration indicators (service principal names,
-pre-authentication settings, delegation, replication-right ACEs, and selected
-dangerous rights on explicitly admin-protected objects) for defensive review.
-It intentionally does not generate exploit instructions or privilege-escalation
-attack chains.
+**KiberAD-Triage** parses BloodHound CE / Legacy JSON exports (`users.json`, `groups.json`, `computers.json`, `domains.json`, `gpos.json`, `ous.json`) and LDAP / NetExec (`nxc`) dumps locally—with **zero network calls** and **zero Neo4j overhead**—to highlight high-risk Active Directory exposures and export executive-ready **PDF**, **Markdown**, and **JSON** reports in seconds.
 
-## Install
+<img width="2369" height="1134" alt="image" src="https://github.com/user-attachments/assets/547e8ac3-4775-4201-b87d-4e126c56c0db" />
 
-Requires Python 3.10+.
 
-```bash
-python3 -m pip install -r requirements.txt
-```
+---
 
-For optional faster JSON parsing, install `orjson`; the standard-library JSON
-parser is used otherwise.
+## Key Capabilities
 
-## Use
+- **100% Offline & OPSEC-Safe:** Operates strictly on local JSON files; never connects to a domain controller or external server.
+- **High-Signal AD Checks:**
+  - `kerberoastable` — Enabled accounts with Service Principal Names (`hasspn=true`)
+  - `as-rep` — Accounts without Kerberos pre-authentication (`dontreqpreauth=true`)
+  - `delegation` — Unconstrained delegation on non-DC hosts (`unconstraineddelegation=true`)
+  - `dcsync` — Replication rights (`GetChanges` / `GetChangesAll` / `DCSync`)
+  - `acl` — Dangerous ACEs (`GenericAll`, `WriteDacl`, `WriteOwner`, `ForceChangePassword`) on Tier-0 / protected objects
+- **Interactive Dark-SOC Dashboard:** Rich terminal UI with KPI exposure cards, category filtering, and arrow-key navigation.
+- **Multi-Format Executive Reporting:** One-click export to **PDF** (with executive summary, KPI breakdown & remediation guidance), **Markdown**, and **JSON**.
 
-```bash
-python3 main.py
-kiberad scan --dir ./bh_export/ --json report.json --md report.md
-kiberad scan --dir ./bh_export/ --pdf report.pdf
-kiberad scan --dir ./bh_export/ --only kerberoast,acl --min-severity HIGH
-```
+---
 
-`--dir` may also point to one `.json` file. Supported export filenames include
-`users.json`, `groups.json`, `computers.json`, `domains.json`, `gpos.json`, and
-`ous.json`; generic LDAP/NetExec JSON wrappers are also accepted.
-Export destinations may be filenames or directories. Directories receive a
-timestamped report filename, and omitted extensions are added automatically.
+## Quick Setup
 
-Available categories: `kerberoastable`, `as-rep`, `delegation`, `dcsync`, and
-`acl`. Severity is triage guidance, not proof of exploitability. Validate each
-indicator against current directory state and organizational context.
-
-## Development
+Requires **Python 3.10+**.
 
 ```bash
-python3 -m pytest
-```
+git clone [https://github.com/sheyxov/KiberAD-Triage.git](https://github.com/sheyxov/KiberAD-Triage.git)
+cd KiberAD-Triage
+
+python3 -m venv .venv
+source .venv/bin/activate
+
+pip install -r requirements.txt
+pip install -e .
