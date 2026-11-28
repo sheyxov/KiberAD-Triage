@@ -1,12 +1,11 @@
-<img width="2369" height="1134" alt="image" src="https://github.com/user-attachments/assets/6653813d-c3c2-4ca9-bf08-f640e36ff239" /># KiberAD-Triage
+# KiberAD-Triage
 
 > **Blazing-fast, 100% offline Active Directory exposure triage & reporting CLI.**  
 > Built by **[KiberAx](https://kiberax.com)** | Security Toolkit: **[tools.kiberax.com](https://tools.kiberax.com)**
 
 **KiberAD-Triage** parses BloodHound CE / Legacy JSON exports (`users.json`, `groups.json`, `computers.json`, `domains.json`, `gpos.json`, `ous.json`) and LDAP / NetExec (`nxc`) dumps locally—with **zero network calls** and **zero Neo4j overhead**—to highlight high-risk Active Directory exposures and export executive-ready **PDF**, **Markdown**, and **JSON** reports in seconds.
 
-<img width="2369" height="1134" alt="image" src="https://github.com/user-attachments/assets/547e8ac3-4775-4201-b87d-4e126c56c0db" />
-
+![KiberAD-Triage CLI Preview](https://github.com/sheyxov/KiberAD-Triage/raw/main/docs/preview.png)
 
 ---
 
