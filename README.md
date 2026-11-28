@@ -5,7 +5,8 @@
 
 **KiberAD-Triage** parses BloodHound CE / Legacy JSON exports (`users.json`, `groups.json`, `computers.json`, `domains.json`, `gpos.json`, `ous.json`) and LDAP / NetExec (`nxc`) dumps locally—with **zero network calls** and **zero Neo4j overhead**—to highlight high-risk Active Directory exposures and export executive-ready **PDF**, **Markdown**, and **JSON** reports in seconds.
 
-![KiberAD-Triage CLI Preview](https://github.com/sheyxov/KiberAD-Triage/raw/main/docs/preview.png)
+<img width="2369" height="1134" alt="image" src="https://github.com/user-attachments/assets/8a552535-81b7-4503-a929-c0c2bed89dab" />
+
 
 ---
 
